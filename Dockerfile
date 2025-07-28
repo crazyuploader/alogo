@@ -2,7 +2,7 @@
 FROM python:3.13-bookworm AS builder
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        curl build-essential && \
+        curl build-essential llvm-dev llvm && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
